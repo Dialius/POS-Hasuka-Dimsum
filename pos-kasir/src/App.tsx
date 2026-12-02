@@ -239,13 +239,37 @@ function App() {
       })
     }
 
+    const handlePrinterPartialError = () => {
+      pushToast({
+        id: 'printer-partial-error',
+        variant: 'destructive',
+        title: 'Cetak Struk Terhenti',
+        description: 'Struk mungkin tercetak sebagian. Periksa printer, lalu tekan Cetak Ulang.',
+        durationMs: 8000
+      })
+    }
+
+    const handlePrinterFallbackNotice = () => {
+      pushToast({
+        id: 'printer-fallback-notice',
+        variant: 'info',
+        title: 'Dialihkan ke Cetak Sistem',
+        description: 'Cetak langsung ke printer gagal, dialihkan ke dialog cetak sistem.',
+        durationMs: 5000
+      })
+    }
+
     window.addEventListener('gas-sync-error', handleGasSyncError)
     window.addEventListener('offline', handleOffline)
     window.addEventListener('online', handleOnline)
+    window.addEventListener('hasuka_printer_partial_error', handlePrinterPartialError)
+    window.addEventListener('hasuka_printer_fallback_notice', handlePrinterFallbackNotice)
     return () => {
       window.removeEventListener('gas-sync-error', handleGasSyncError)
       window.removeEventListener('offline', handleOffline)
       window.removeEventListener('online', handleOnline)
+      window.removeEventListener('hasuka_printer_partial_error', handlePrinterPartialError)
+      window.removeEventListener('hasuka_printer_fallback_notice', handlePrinterFallbackNotice)
     }
   }, [])
 

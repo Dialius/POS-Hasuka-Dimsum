@@ -71,11 +71,12 @@ class WebSerialPrinterService {
       return false;
     }
     // Jika berjalan di dalam iframe (misal Web App Google Apps Script),
-    // cek apakah permissionsPolicy secara eksplisit memblokir fitur serial
+    // cek apakah featurePolicy / permissionsPolicy secara eksplisit memblokir fitur serial
     if (typeof window !== 'undefined' && window.self !== window.top) {
-      if (typeof document !== 'undefined' && (document as any).permissionsPolicy?.allowsFeature) {
+      if (typeof document !== 'undefined') {
         try {
-          if (!(document as any).permissionsPolicy.allowsFeature('serial')) {
+          const allowed = ((document as any).featurePolicy ?? (document as any).permissionsPolicy)?.allowsFeature?.('serial');
+          if (allowed === false) {
             return false;
           }
         } catch (e) {}
